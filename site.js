@@ -30,7 +30,7 @@ const FIELDS = {
  phone2:['Phone 2','text','+91 83470 54832'],
  email:['Email (enquiries and contact)','text','vishwakarmafabandsolutions@gmail.com'],
  website:['Website','text','www.vishwakarmarotoplast.in'],
- whatsapp:['WhatsApp number (digits only, with country code)','text','919601490898'],
+ whatsapp:['WhatsApp number (digits only, with country code)','text','918347054832'],
  catalog:['Catalog PDF link (URL)','text','https://www.vishwakarmarotoplast.com/vishwakarma-catalog.pdf'],
  map:['Google Map embed URL (optional)','text',''],
  map_img:['Map image (shown if no Google Map URL)','image',''],
