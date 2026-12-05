@@ -7,12 +7,11 @@
 </head><body>
 <div id="pg"></div>
 <div id="app"><p style="text-align:center;padding:90px 20px;font-family:system-ui">Loading…</p></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="/config.js"></script><script src="/site.js"></script>
+<script src="/products.js"></script><script src="/site.js"></script>
 <script>
 (async function(){
 const S = await loadSettings();
-const { data: all } = await sb.from('products').select('*').eq('active', true).order('sort').order('id');
+const all = window.PRODUCTS || [];
 const prods = all || [], id = +new URLSearchParams(location.search).get('id');
 const i = prods.findIndex(p => p.id === id), p = prods[i];
 applyTheme(S);
