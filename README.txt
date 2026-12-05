@@ -1,4 +1,16 @@
-VISHWAKARMA ROTO PLAST – final project (GitHub + Vercel + Supabase)
-- Badhi files GitHub repo na root ma upload karo (images/ folder sahit). config.js ma tamari Supabase URL/key pehlethi chhe.
-- sql/ folder ma SQL files chhe: fakt Supabase SQL Editor ma RUN karva mate. Order: supabase.sql, update-products.sql, final-products.sql, gallery-products.sql.
-- Admin: tamaro-domain/admin   |  Enquiry WhatsApp: WHATSAPP-SETUP.txt
+VISHWAKARMA ROTO PLAST – website (GitHub + Vercel). Database (Supabase) ni JARUR NATHI.
+
+UPLOAD:
+- Aa folder ni badhi files GitHub repo na root ma upload karo (images/ folder sahit), juni files replace karo.
+- Vercel automatic navi website deploy kari dese.
+
+PRODUCTS BADALVA HOY TO:
+- products.js file kholo. Darek product { ... } ma: title, short (nani line), features, specs (Naam | Value), application, image, gallery.
+- Photo navo hoy to images/ folder ma mukvo ane products.js ma teno path lakho, jem ke /images/navo-photo.jpg
+- "sort" nano number = pehla dekhay.
+
+PHONE / EMAIL / TEXT BADALVA HOY TO:
+- site.js file ma upar FIELDS ma darek line nu chhellu value badlo.
+
+ENQUIRY: Form bharva thi sidhu WhatsApp khule chhe (database vagar).
+Note: admin.html have website par asar nathi karto (products products.js mathi j aave chhe).
