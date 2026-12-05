@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vishwakarma Roto Plast – Rotomoulding Machine Manufacturer &amp; Exporter | Ahmedabad, India</title>
-<meta name="description" content="Manufacturer and exporter of rotational moulding machines, S.S. CVT moulds, grinders, mixers, extruders and pulverizers from Ahmedabad, India. Worldwide supply.">
+<meta name="description" content="Manufacturer and exporter of rotomoulding machines, S.S. CVT moulds, grinders, mixers, extruders and pulverizers from Ahmedabad, India. Worldwide supply.">
 <meta name="keywords" content="rotomoulding machine, rotational moulding machinery, roto moulding machine manufacturer India, biaxial machine, Ahmedabad, exporter">
 <meta name="robots" content="index, follow"><meta name="theme-color" content="#D92D27">
 <link rel="canonical" href="https://www.vishwakarmarotoplast.in/"><link rel="icon" href="logo.png">
@@ -16,12 +16,11 @@
 </head><body>
 <div id="pg"></div>
 <div id="app"><p style="text-align:center;padding:90px 20px;font-family:system-ui">Loading… Vishwakarma Roto Plast</p></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="config.js"></script><script src="site.js"></script>
+<script src="products.js"></script><script src="site.js"></script>
 <script>
 (async function(){
 const S = await loadSettings();
-const { data: all } = await sb.from('products').select('*').eq('active', true).order('sort').order('id');
+const all = window.PRODUCTS || [];
 const prods = all || [];
 document.title = S('seo_title');
 document.querySelector('meta[name=description]').content = S('seo_desc');
@@ -72,9 +71,12 @@ if (ss.length > 1) { document.querySelector('.arr.l').onclick = () => { show(cur
 const pp = new URLSearchParams(location.search).get('p'); if (pp) document.querySelector('#ef textarea').value = 'Enquiry about: ' + pp;
 document.getElementById('ef').onsubmit = async e => { e.preventDefault(); const f = e.target; if (f.website.value) return;
   const btn = f.querySelector('button'); btn.disabled = true;
-  const { error } = await sb.from('enquiries').insert({ name: f.n.value, company: f.c.value, phone: f.p.value, email: f.e.value, msg: f.m.value });
-  document.getElementById('ok').innerHTML = error ? '<div class="msg" style="border-color:#D92D27">Sorry, could not send. Please call or WhatsApp us.</div>' : '<div class="msg">✔ Thank you! Your enquiry has been received. We will contact you soon.</div>';
-  if (!error) f.reset(); btn.disabled = false; };
+  const num = String(S('enquiry_wa') || S('whatsapp')).replace(/\D/g, '');
+  const msg = ['*New Enquiry – ' + S('company') + '*', 'Name: ' + f.n.value, 'Company/Country: ' + (f.c.value || '-'), 'Phone: ' + f.p.value, 'Email: ' + (f.e.value || '-'), 'Requirement: ' + (f.m.value || '-')].join('\n');
+  const url = 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg);
+  if (!window.open(url, '_blank')) location.href = url;
+  document.getElementById('ok').innerHTML = '<div class="msg">✔ Thank you! WhatsApp has opened with your enquiry – please press Send.</div>';
+  f.reset(); btn.disabled = false; };
 if (location.hash) { const t = document.querySelector(location.hash); t && setTimeout(() => t.scrollIntoView(), 50); }
 })();
 </script></body></html>
