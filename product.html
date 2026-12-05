@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Product – Vishwakarma Roto Plast</title>
+<meta name="description" content="Vishwakarma Roto Plast product details.">
+<meta name="theme-color" content="#D92D27"><link rel="icon" href="/logo.png"><link rel="stylesheet" href="/style.css"><style id="dyn"></style>
+</head><body>
+<div id="pg"></div>
+<div id="app"><p style="text-align:center;padding:90px 20px;font-family:system-ui">Loading…</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="/config.js"></script><script src="/site.js"></script>
+<script>
+(async function(){
+const S = await loadSettings();
+const { data: all } = await sb.from('products').select('*').eq('active', true).order('sort').order('id');
+const prods = all || [], id = +new URLSearchParams(location.search).get('id');
+const i = prods.findIndex(p => p.id === id), p = prods[i];
+applyTheme(S);
+if (!p) { document.getElementById('app').innerHTML = headerHTML(S, prods) + '<section><div class="wrap"><h1>Product not found</h1><p><a class="btn" href="/#products">View all products</a></p></div></section>' + footerHTML(S); wireChrome(); return; }
+document.title = p.title + ' | ' + S('company') + ', Ahmedabad';
+document.querySelector('meta[name=description]').content = (p.short || p.title) + ' – ' + S('company') + ', Ahmedabad, India.';
+const rows = lines(p.specs).map(l => '<tr>' + l.split('|').map(c => '<td>' + esc(c.trim()) + '</td>').join('') + '</tr>').join('');
+const gal = lines(p.gallery);
+const li = t => lines(t).map(x => '<li>' + esc(x) + '</li>').join('');
+const enq = '/?p=' + encodeURIComponent(p.title) + '#enquiry', pv = prods[i - 1], nx = prods[i + 1];
+document.getElementById('app').innerHTML = headerHTML(S, prods) + `<main id="top"><section><div class="wrap">
+<div class="crumb"><a href="/">Home</a> › <a href="/#products">All Products</a> › ${esc(p.title)}</div>
+<div class="pd"><div class="pimg rv" style="background:#fff;border-radius:18px;display:grid;place-items:center;border:1px solid var(--bd)">${p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.title) + '">' : '<i style="font-size:90px">' + esc(p.icon) + '</i>'}</div>
+<div class="rv"><h1>${esc(p.title)}</h1><p class="sub" style="margin:8px 0 20px">${esc(p.short)}</p>
+<a class="btn" href="${enq}">Make Enquiry</a> <a class="btn o" href="https://wa.me/${String(S('whatsapp')).replace(/\D/g, '')}?text=${encodeURIComponent('Hello, I need details about ' + p.title)}" target="_blank" rel="noopener">WhatsApp</a></div></div>
+${rows ? '<h2 class="rv" style="margin-top:50px">Specifications</h2><div class="box rv" style="margin-top:20px"><table>' + rows + '</table></div>' : ''}
+${lines(p.features).length ? '<h2 class="rv" style="margin-top:50px">Product <em>Features</em></h2><div class="box rv" style="margin-top:20px"><ul class="f">' + li(p.features) + '</ul></div>' : ''}
+${lines(p.application).length ? '<h2 class="rv" style="margin-top:50px">Product <em>Application</em></h2><div class="box rv" style="margin-top:20px"><ul class="f">' + li(p.application) + '</ul></div>' : ''}
+${gal.length ? '<h2 class="rv" style="margin-top:50px">Photo <em>Gallery</em></h2><div class="gal rv">' + gal.map(u => '<a href="' + esc(u) + '" class="gi"><img loading="lazy" src="' + esc(u) + '" alt="' + esc(p.title) + '"></a>').join('') + '</div>' : ''}
+<p style="margin-top:30px"><a class="btn" href="${enq}">Make Enquiry</a></p>
+<div class="pn">${pv ? '<a class="btn o" href="/product?id=' + pv.id + '">← ' + esc(pv.title) + '</a>' : '<span></span>'}${nx ? '<a class="btn o" href="/product?id=' + nx.id + '">' + esc(nx.title) + ' →</a>' : ''}</div>
+</div></section></main>` + footerHTML(S);
+wireChrome();
+enquiryPopup(S);
+document.querySelectorAll('.gi').forEach(a => a.onclick = e => { e.preventDefault(); const o = document.createElement('div'); o.className = 'lb'; o.innerHTML = '<img src="' + a.href + '" alt="">'; o.onclick = () => o.remove(); document.body.appendChild(o); });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('v'); io.unobserve(e.target); } }), { threshold: .1 });
+document.querySelectorAll('.rv').forEach(e => io.observe(e));
+})();
+</script></body></html>

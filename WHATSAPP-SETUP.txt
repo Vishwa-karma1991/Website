@@ -1,0 +1,26 @@
+ENQUIRY -> WHATSAPP (+91 83470 54832)  – Supabase Edge Function + Database Webhook
+
+A) DEPLOY FUNCTION (no CLI needed)
+ 1. Supabase > Edge Functions > Create function  name: wa-notify  > paste supabase/functions/wa-notify/index.ts > Deploy.
+ 2. Function settings: turn OFF "Verify JWT" (we protect it with a secret header instead).
+ 3. Edge Functions > Secrets > add:
+      WEBHOOK_SECRET = any long random text
+      WA_TO          = 918347054832
+    and ONE of the options below.
+
+B) CHOOSE PROVIDER
+ Option 1 – CallMeBot (free, quick, unofficial third-party):
+   Follow the activation steps on callmebot.com (WhatsApp section) from the number 83470 54832; you receive an API key.
+   Add secret:  CALLMEBOT_KEY = <that key>
+ Option 2 – Official WhatsApp Business Cloud API (Meta, most reliable for a business):
+   Create a Meta Business app > WhatsApp > get Phone Number ID + permanent access token.
+   Add secrets: WA_TOKEN, WA_PHONE_ID.
+   Meta only allows free-form text if the receiving number messaged your business number in the last 24 hours;
+   otherwise create an approved message template with ONE body variable {{1}} and add secrets WA_TEMPLATE (name) and WA_LANG (e.g. en).
+
+C) CONNECT TO ENQUIRIES
+ Supabase > Database > Webhooks > Create:
+   Table: enquiries    Events: Insert
+   Type: HTTP Request  Method: POST   URL: your function URL (Edge Functions > wa-notify > URL)
+   Add header:  x-webhook-secret = (same WEBHOOK_SECRET)   and Content-Type = application/json
+ Test: submit the website form -> WhatsApp message arrives. Enquiry is always saved in admin too.

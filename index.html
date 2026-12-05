@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vishwakarma Roto Plast – Rotomoulding Machine Manufacturer &amp; Exporter | Ahmedabad, India</title>
+<meta name="description" content="Manufacturer and exporter of rotational moulding machines, S.S. CVT moulds, grinders, mixers, extruders and pulverizers from Ahmedabad, India. Worldwide supply.">
+<meta name="keywords" content="rotomoulding machine, rotational moulding machinery, roto moulding machine manufacturer India, biaxial machine, Ahmedabad, exporter">
+<meta name="robots" content="index, follow"><meta name="theme-color" content="#D92D27">
+<link rel="canonical" href="https://www.vishwakarmarotoplast.in/"><link rel="icon" href="logo.png">
+<meta property="og:type" content="website"><meta property="og:title" content="Vishwakarma Roto Plast – Rotomoulding Machinery Manufacturer &amp; Exporter">
+<meta property="og:description" content="Rotational moulding machines, moulds and plastics processing machinery from Ahmedabad, India – supplied worldwide.">
+<meta property="og:image" content="https://www.vishwakarmarotoplast.in/logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Vishwakarma Roto Plast","url":"https://www.vishwakarmarotoplast.in","email":"vishwakarmafabandsolutions@gmail.com","telephone":["+919601490898","+918347054832"],"logo":"https://www.vishwakarmarotoplast.in/logo.png","address":{"@type":"PostalAddress","streetAddress":"Sahitya Industrial Hub, 257, Bakrol-Gatrad Rd, Bakrol Bujrang","addressLocality":"Ahmedabad","addressRegion":"Gujarat","postalCode":"382430","addressCountry":"IN"}}</script>
+<link rel="stylesheet" href="style.css">
+<style id="dyn"></style>
+<noscript><style>.rv{opacity:1;transform:none}</style></noscript>
+</head><body>
+<div id="pg"></div>
+<div id="app"><p style="text-align:center;padding:90px 20px;font-family:system-ui">Loading… Vishwakarma Roto Plast</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script><script src="site.js"></script>
+<script>
+(async function(){
+const S = await loadSettings();
+const { data: all } = await sb.from('products').select('*').eq('active', true).order('sort').order('id');
+const prods = all || [];
+document.title = S('seo_title');
+document.querySelector('meta[name=description]').content = S('seo_desc');
+applyTheme(S);
+const slides = lines(S('slides')).map(l => l.split('|').map(x => x.trim()));
+const sl = slides.map((s, i) => '<div class="sl' + (i ? '' : ' on') + '"><div class="bg" style="background-image:url(\'' + esc(s[0]) + '\')"></div><div class="in"><div class="tx">' +
+  '<p class="sm">' + esc(s[1]) + '</p>' + (i ? '<div' : '<h1') + ' class="big">' + esc(s[2]) + (i ? '</div>' : '</h1>') +
+  (s[3] ? '<p>' + esc(s[3]) + '</p>' : '<p></p>') + (s[4] ? '<a class="btn" href="' + esc(s[5] || '#products') + '">' + esc(s[4]) + '</a>' : '') + '</div>' +
+  (s[6] ? '<img class="fg" src="' + esc(s[6]) + '" alt="">' : '<span></span>') + '</div></div>').join('');
+const stats = lines(S('stats')).map(s => { const [v, l = ''] = s.split('|'); const m = v.trim().match(/^(\d+)(.*)$/);
+  return '<div class="stat"><b' + (m ? ' data-n="' + m[1] + '" data-s="' + esc(m[2]) + '">0' : '>' + esc(v)) + '</b><span>' + esc(l) + '</span></div>'; }).join('');
+const mq = lines(S('marquee')).map(m => '<span>' + esc(m) + '</span><span>•</span>').join('');
+const paras = S('about_text').trim().split(/\r?\n\s*\r?\n/).map(p => '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>').join('');
+const pills = lines(S('pills')).map(l => { const [a, b = ''] = l.split('|'); return '<div class="pill"><b>' + esc(a) + '</b><span>' + esc(b) + '</span></div>'; }).join('');
+const cards = prods.map((p, i) => '<div class="card rv" style="transition-delay:' + (i % 3) * .1 + 's"><a href="/product?id=' + p.id + '"><div class="pimg">' +
+  (p.image ? '<img loading="lazy" src="' + esc(p.image) + '" alt="' + esc(p.title) + '">' : '<i>' + esc(p.icon) + '</i>') + '</div>' +
+  '<h3>' + esc(p.title) + '</h3><p>' + esc(p.short) + '</p></a><div class="ln"><a href="/product?id=' + p.id + '">Read more →</a><a href="/?p=' + encodeURIComponent(p.title) + '#enquiry">Make enquiry</a></div></div>').join('');
+const ph = s => String(s).replace(/[^\d+]/g, '');
+document.getElementById('app').innerHTML = headerHTML(S, prods) + `
+<main id="top"><div class="hs">${sl}${slides.length > 1 ? '<button class="arr l" aria-label="Previous">‹</button><button class="arr r" aria-label="Next">›</button><div class="dots">' + slides.map((_, i) => '<i' + (i ? '' : ' class="on"') + '></i>').join('') + '</div>' : ''}</div>
+${mq ? '<div class="marq" style="margin-top:0"><div>' + mq + mq + '</div></div>' : ''}
+<div class="wrap stats rv" style="margin-top:36px">${stats}</div>
+<section id="about"><div class="wrap about"><div class="rv"><img class="abimg" src="${esc(S('about_img'))}" alt="${esc(S('company'))}"></div>
+<div class="rv"><h2>${esc(S('about_title'))}</h2>${paras}<div class="vals" style="margin:18px 0">${pills}</div><a class="btn" href="#enquiry">Send Enquiry</a></div></div></section>
+<section id="products" class="alt"><div class="wrap"><h2 class="rv">${esc(S('prod_title'))}</h2><p class="sub rv">${esc(S('prod_sub'))}</p><div class="grid">${cards}</div></div></section>
+${S('extra_html')}
+<section id="contact"><div class="wrap"><h2 class="rv">Reach Us</h2><p class="sub rv">Tell us what you want to produce – we’ll recommend the right machine, anywhere in the world.</p><div id="ok"></div>
+<div class="contact rv"><div><p><b>Address</b>${esc(S('address'))}</p>
+<p><b>Phone</b><a href="tel:${esc(ph(S('phone1')))}">${esc(S('phone1'))}</a> | <a href="tel:${esc(ph(S('phone2')))}">${esc(S('phone2'))}</a></p>
+<p><b>Email</b><a href="mailto:${esc(S('email'))}">${esc(S('email'))}</a></p>${lines(S('contacts')).length ? '<p><b>Contact Persons</b>' + lines(S('contacts')).map(l => { const [n, ...r] = l.split(':'); return esc(n) + (r.length ? ' – <a href="tel:' + esc(ph(r.join(':').split(',')[0])) + '">' + esc(r.join(':').trim()) + '</a>' : ''); }).join('<br>') + '</p>' : ''}<p><b>Website</b>${esc(S('website'))}</p>
+${S('catalog') ? '<a class="btn o" href="' + esc(S('catalog')) + '" target="_blank" rel="noopener">⬇ Download Catalog</a>' : ''}
+${!S('map') && S('map_img') ? '<img src="' + esc(S('map_img')) + '" alt="Map" onerror="this.remove()" style="width:100%;border-radius:14px;margin-top:16px;border:1px solid var(--bd)">' : ''}
+${S('map') ? '<iframe src="' + esc(S('map')) + '" style="border:0;width:100%;height:220px;border-radius:14px;margin-top:16px" loading="lazy"></iframe>' : ''}</div>
+<form id="ef"><h3 id="enquiry" style="margin-bottom:6px">Send Enquiry</h3><input class="hp" name="website" tabindex="-1" autocomplete="off"><input name="n" placeholder="Your name" required maxlength="200"><input name="c" placeholder="Company / Country" maxlength="200"><input name="p" placeholder="Phone / WhatsApp (with country code)" required maxlength="100"><input name="e" type="email" placeholder="Email" maxlength="200"><textarea name="m" rows="4" placeholder="Your requirement" maxlength="3000"></textarea><button class="btn" type="submit">Send Enquiry</button></form></div></div></section></main>` + footerHTML(S);
+wireChrome();
+enquiryPopup(S);
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('v'); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll('.rv').forEach(e => io.observe(e));
+const so = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const el = e.target, n = +el.dataset.n, s = el.dataset.s; let t = 0;
+  const id = setInterval(() => { t += n / 50; if (t >= n) { t = n; clearInterval(id); } el.textContent = Math.round(t) + s; }, 24); so.unobserve(el); }));
+document.querySelectorAll('[data-n]').forEach(e => so.observe(e));
+// slider
+const ss = document.querySelectorAll('.sl'), ds = document.querySelectorAll('.dots i'); let cur = 0, tm;
+const show = n => { cur = (n + ss.length) % ss.length; ss.forEach((x, i) => x.classList.toggle('on', i === cur)); ds.forEach((x, i) => x.classList.toggle('on', i === cur)); };
+const auto = () => { clearInterval(tm); if (ss.length > 1) tm = setInterval(() => show(cur + 1), 6500); };
+if (ss.length > 1) { document.querySelector('.arr.l').onclick = () => { show(cur - 1); auto(); }; document.querySelector('.arr.r').onclick = () => { show(cur + 1); auto(); }; ds.forEach((d, i) => d.onclick = () => { show(i); auto(); }); auto(); }
+// prefill enquiry from ?p=
+const pp = new URLSearchParams(location.search).get('p'); if (pp) document.querySelector('#ef textarea').value = 'Enquiry about: ' + pp;
+document.getElementById('ef').onsubmit = async e => { e.preventDefault(); const f = e.target; if (f.website.value) return;
+  const btn = f.querySelector('button'); btn.disabled = true;
+  const { error } = await sb.from('enquiries').insert({ name: f.n.value, company: f.c.value, phone: f.p.value, email: f.e.value, msg: f.m.value });
+  document.getElementById('ok').innerHTML = error ? '<div class="msg" style="border-color:#D92D27">Sorry, could not send. Please call or WhatsApp us.</div>' : '<div class="msg">✔ Thank you! Your enquiry has been received. We will contact you soon.</div>';
+  if (!error) f.reset(); btn.disabled = false; };
+if (location.hash) { const t = document.querySelector(location.hash); t && setTimeout(() => t.scrollIntoView(), 50); }
+})();
+</script></body></html>

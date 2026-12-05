@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Admin – Vishwakarma Roto Plast</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#f4f5f6;color:#1d2022}a{color:#D92D27}
+.bar{background:#4f5253;padding:0 16px;display:flex;gap:4px;flex-wrap:wrap;align-items:center}.bar b{color:#fff;margin-right:14px}.bar a{color:#fff;text-decoration:none;padding:14px 12px;cursor:pointer}.bar a:hover,.bar a.on{background:#D92D27}
+.w{max-width:960px;margin:24px auto;padding:0 16px}.c{background:#fff;border:1px solid #e3e6e8;border-radius:14px;padding:20px;margin-bottom:18px}
+h1{font-size:22px}h2{font-size:17px;margin:0 0 12px;border-bottom:2px solid #D92D27;padding-bottom:6px}label{display:block;font-weight:600;margin:12px 0 4px;font-size:13px}
+input,textarea{width:100%;padding:10px 12px;border:1px solid #cfd5d9;border-radius:8px;font:inherit}input[type=color]{height:42px;padding:2px}input[type=checkbox]{width:auto}textarea{min-height:90px}
+button,.b{background:#D92D27;color:#fff;border:0;padding:10px 20px;border-radius:8px;cursor:pointer;font:inherit;font-weight:700;text-decoration:none;display:inline-block}.g{background:#4f5253}.r{background:#999}
+table{width:100%;border-collapse:collapse}td,th{padding:9px 8px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}.ok{background:#e6f8ec;padding:10px 14px;border-radius:8px;margin-bottom:14px}.er{background:#fde8e7;padding:10px 14px;border-radius:8px;margin-bottom:14px}.new{background:#fff6e0}
+</style></head><body><div id="root"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script><script src="site.js"></script>
+<script>
+const R = document.getElementById('root'); let view = 'enq', note = '';
+const say = (m, e) => note = '<div class="' + (e ? 'er' : 'ok') + '">' + esc(m) + '</div>';
+async function up(file) { if (!file || !file.size) return null; const ext = file.name.split('.').pop().toLowerCase();
+  if (!['png','jpg','jpeg','webp','svg','gif'].includes(ext) || file.size > 8e6) throw new Error('Image only (png/jpg/webp/svg/gif), max 8 MB');
+  const name = Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
+  const { error } = await sb.storage.from('uploads').upload(name, file, { contentType: file.type }); if (error) throw error;
+  return sb.storage.from('uploads').getPublicUrl(name).data.publicUrl; }
+function login(err) {
+  R.innerHTML = '<div class="c" style="max-width:380px;margin:80px auto"><h2>Admin Login</h2>' + (err ? '<div class="er">' + esc(err) + '</div>' : '') +
+  '<form id="lf"><label>Email</label><input type="email" name="e" required><label>Password</label><input type="password" name="p" required><br><br><button>Login</button></form></div>';
+  document.getElementById('lf').onsubmit = async e => { e.preventDefault(); const f = e.target;
+    const { error } = await sb.auth.signInWithPassword({ email: f.e.value, password: f.p.value }); error ? login(error.message) : go('enq'); }; }
+async function go(v, id) { view = v; const nav = [['enq', 'Enquiries'], ['set', 'Site Settings'], ['prod', 'Products'], ['pw', 'Password']];
+  let body = ''; try { body = await pages[v](id); } catch (e) { body = '<div class="er">' + esc(e.message || e) + '</div>'; }
+  R.innerHTML = '<div class="bar"><b>⚙ Admin</b>' + nav.map(n => '<a class="' + (view === n[0] || (view === 'edit' && n[0] === 'prod') ? 'on' : '') + '" data-v="' + n[0] + '">' + n[1] + '</a>').join('') + '<a href="/" target="_blank">View site ↗</a><a id="lo">Logout</a></div><div class="w">' + note + body + '</div>';
+  note = ''; R.querySelectorAll('[data-v]').forEach(a => a.onclick = () => go(a.dataset.v));
+  document.getElementById('lo').onclick = async () => { await sb.auth.signOut(); login(); };
+  if (hooks[v]) hooks[v](id); }
+const pages = {
+ async enq() { const { data } = await sb.from('enquiries').select('*').order('id', { ascending: false }).limit(300);
+  return '<h1>Enquiries</h1><div class="c"><table><tr><th>Date</th><th>From</th><th>Message</th><th></th></tr>' + (data || []).map(r =>
+   '<tr class="' + (r.seen ? '' : 'new') + '"><td>' + esc(new Date(r.created_at).toLocaleString()) + '</td><td><b>' + esc(r.name) + '</b><br>' + esc(r.company) + '<br>' + esc(r.phone) + '<br>' +
+   (r.email ? '<a href="mailto:' + esc(r.email) + '">' + esc(r.email) + '</a>' : '') + '</td><td>' + esc(r.msg).replace(/\n/g, '<br>') + '</td><td><button class="r" data-del="' + r.id + '">Delete</button></td></tr>').join('') + '</table></div>'; },
+ async set() { const s = await loadSettings(); let h = '<h1>Site Settings</h1><div class="c"><h2>Image uploader</h2><p>Upload an image, copy its link and paste it in any field below (e.g. hero slides).</p><input type="file" id="mu" accept="image/*"><p id="mur" style="word-break:break-all"></p></div><form id="sf">';
+  for (const g in FIELDS) { h += '<div class="c"><h2>' + esc(g) + '</h2>'; for (const k in FIELDS[g]) { const [l, t] = FIELDS[g][k], v = s(k); h += '<label>' + esc(l) + '</label>';
+    if (t === 'area' || t === 'code') h += '<textarea name="' + k + '"' + (t === 'code' ? ' style="font-family:monospace"' : '') + '>' + esc(v) + '</textarea>';
+    else if (t === 'color') h += '<input type="color" name="' + k + '" value="' + esc(v) + '">';
+    else if (t === 'image') h += '<img src="' + esc(v) + '" style="max-height:60px;display:block;margin-bottom:6px"><input type="file" name="file_' + k + '" accept="image/*">';
+    else h += '<input name="' + k + '" value="' + esc(v) + '">'; } h += '</div>'; }
+  return h + '<button>Save all settings</button></form>'; },
+ async prod() { const { data } = await sb.from('products').select('*').order('sort').order('id');
+  return '<h1>Products</h1><p><a class="b" data-v="edit">+ Add product</a></p><div class="c"><table><tr><th>#</th><th>Product</th><th>Status</th><th></th></tr>' + (data || []).map(r =>
+   '<tr><td>' + r.sort + '</td><td>' + esc(r.icon + ' ' + r.title) + '</td><td>' + (r.active ? 'Visible' : 'Hidden') + '</td><td><a class="b g" data-edit="' + r.id + '">Edit</a></td></tr>').join('') + '</table></div>'; },
+ async edit(id) { const r = id ? (await sb.from('products').select('*').eq('id', id).single()).data : { title: '', icon: '🏭', short: '', features: '', application: '', gallery: '', specs: '', image: '', sort: 99, active: true };
+  return '<h1>' + (id ? 'Edit' : 'Add') + ' product</h1><div class="c"><form id="pf"><label>Title</label><input name="title" value="' + esc(r.title) + '" required><label>Icon (emoji, used if no image)</label><input name="icon" value="' + esc(r.icon) + '">' +
+   '<label>Short description (card)</label><textarea name="short">' + esc(r.short) + '</textarea><label>Image</label>' + (r.image ? '<img src="' + esc(r.image) + '" style="max-height:80px;display:block"><label><input type="checkbox" name="rmimg"> Remove image</label>' : '') + '<input type="file" name="image" accept="image/*">' +
+   '<label>Features (one per line)</label><textarea name="features" style="min-height:140px">' + esc(r.features) + '</textarea><label>Photo gallery (one image link per line)</label><textarea name="gallery" id="gt" style="min-height:90px">' + esc(r.gallery || '') + '</textarea><label>Upload gallery photos (multiple allowed)</label><input type="file" id="gu" accept="image/*" multiple><label>Application (one per line)</label><textarea name="application" style="min-height:90px">' + esc(r.application || '') + '</textarea><label>Specifications (one per line: Name | Value)</label><textarea name="specs" style="min-height:140px">' + esc(r.specs) + '</textarea>' +
+   '<label>Order (small number first)</label><input type="number" name="sort" value="' + r.sort + '"><label><input type="checkbox" name="active" ' + (r.active ? 'checked' : '') + '> Visible on website</label><br><button>Save product</button> <a class="b r" data-v="prod">Cancel</a></form>' +
+   (id ? '<p><button class="r" id="pd">Delete product</button></p>' : '') + '</div>'; },
+ async pw() { return '<h1>Change password</h1><div class="c"><form id="wf"><label>New password (min 8)</label><input type="password" name="p" minlength="8" required><br><br><button>Change</button></form></div>'; }};
+const hooks = {
+ enq() { R.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { if (!confirm('Delete?')) return; await sb.from('enquiries').delete().eq('id', b.dataset.del); go('enq'); }); sb.from('enquiries').update({ seen: true }).eq('seen', false).then(() => {}); },
+ prod() { R.querySelectorAll('[data-edit]').forEach(a => a.onclick = () => go('edit', a.dataset.edit)); },
+ set() { document.getElementById('mu').onchange = async e => { try { const u = await up(e.target.files[0]); document.getElementById('mur').innerHTML = u ? 'Link: <input readonly value="' + esc(u) + '" onclick="this.select()">' : ''; } catch (x) { document.getElementById('mur').textContent = x.message; } };
+   document.getElementById('sf').onsubmit = async e => { e.preventDefault(); const f = e.target, rows = [];
+   try { for (const g in FIELDS) for (const k in FIELDS[g]) { if (FIELDS[g][k][1] === 'image') { const u = await up(f['file_' + k].files[0]); if (u) rows.push({ key: k, value: u }); } else rows.push({ key: k, value: f[k].value }); }
+   const { error } = await sb.from('settings').upsert(rows); if (error) throw error; say('Settings saved.'); } catch (x) { say(x.message, 1); } go('set'); }; },
+ edit(id) { document.getElementById('gu').onchange = async e => { const t = document.getElementById('gt'); try { for (const f of e.target.files) { const u = await up(f); if (u) t.value = (t.value.trim() ? t.value.trim() + '\n' : '') + u; } } catch (x) { alert(x.message); } };
+   R.querySelectorAll('[data-v]').forEach(a => a.onclick = () => go(a.dataset.v));
+   document.getElementById('pf').onsubmit = async e => { e.preventDefault(); const f = e.target;
+   try { let img = id ? (await sb.from('products').select('image').eq('id', id).single()).data.image : ''; if (f.rmimg && f.rmimg.checked) img = ''; const u = await up(f.image.files[0]); if (u) img = u;
+    const row = { title: f.title.value.trim(), icon: f.icon.value, short: f.short.value, features: f.features.value, application: f.application.value, gallery: f.gallery.value, specs: f.specs.value, image: img, sort: +f.sort.value || 0, active: f.active.checked };
+    const { error } = id ? await sb.from('products').update(row).eq('id', id) : await sb.from('products').insert(row); if (error) throw error; say('Product saved.'); go('prod'); } catch (x) { say(x.message, 1); go('edit', id); } };
+   const d = document.getElementById('pd'); if (d) d.onclick = async () => { if (!confirm('Delete this product?')) return; await sb.from('products').delete().eq('id', id); go('prod'); }; },
+ pw() { document.getElementById('wf').onsubmit = async e => { e.preventDefault(); const { error } = await sb.auth.updateUser({ password: e.target.p.value }); say(error ? error.message : 'Password changed.', !!error); go('pw'); }; }};
+sb.auth.getSession().then(({ data }) => data.session ? go('enq') : login());
+</script></body></html>
