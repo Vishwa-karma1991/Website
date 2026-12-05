@@ -1,4 +1,5 @@
-const sb = supabase.createClient(CFG.url, CFG.key);
+// Website no database vagar chale chhe: products = products.js, settings = niche FIELDS ma default values.
+const sb = (window.supabase && window.CFG) ? supabase.createClient(CFG.url, CFG.key) : null;
 // key: [label, type, default]  types: text, area, color, image, code
 const FIELDS = {
 'Brand & Colours': {
@@ -44,8 +45,7 @@ const FIELDS = {
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const lines = s => String(s || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
 async function loadSettings() {
-  const { data } = await sb.from('settings').select('*');
-  const m = {}; (data || []).forEach(r => m[r.key] = r.value);
+  const m = {};
   return k => { if (k in m) return m[k]; for (const g in FIELDS) if (FIELDS[g][k]) return FIELDS[g][k][2]; return ''; };
 }
 
@@ -93,7 +93,7 @@ function enquiryPopup(S) {
   f.onsubmit = e => { e.preventDefault(); const d = Object.fromEntries(new FormData(f));
     const msg = ['*New Enquiry – ' + S('company') + '*', 'Name: ' + d.n, 'Company/Country: ' + (d.c || '-'), 'Phone: ' + d.p, 'Email: ' + (d.e || '-'), 'Product: ' + (d.pr || '-'), 'Requirement: ' + (d.m || '-'), 'Page: ' + location.href].join('\n');
     const url = 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg);
-    const save = Promise.resolve(sb.from('enquiries').insert({ name: d.n, company: d.c, phone: d.p, email: d.e, msg: (d.pr ? '[' + d.pr + '] ' : '') + d.m })).catch(() => {});
+    const save = Promise.resolve(sb && sb.from('enquiries').insert({ name: d.n, company: d.c, phone: d.p, email: d.e, msg: (d.pr ? '[' + d.pr + '] ' : '') + d.m })).catch(() => {});
     const w = window.open(url, '_blank'); if (!w) save.then(() => { location.href = url; });
     f.reset(); close(); };
   const delay = +S('popup_delay') || 0; let seen = false; try { seen = !!sessionStorage.getItem('eqs'); } catch (e) {}
