@@ -1,0 +1,147 @@
+// Website products. Edit here to add/change products (image paths are from the images folder).
+window.PRODUCTS = [
+ {
+  "id": 1,
+  "title": "Article Products",
+  "icon": "🛢️",
+  "short": "We are leading manufacturer & exporter of Article Products.",
+  "features": "",
+  "application": "",
+  "specs": "",
+  "image": "/images/article-products.jpg",
+  "gallery": "/images/gallery/article-products-1.jpg",
+  "sort": 0
+ },
+ {
+  "id": 2,
+  "title": "S.S. CVT Vertical Mould",
+  "icon": "⚙️",
+  "short": "We are leading manufacturer & exporter of S.S. CVT Vertical Mould.",
+  "features": "",
+  "application": "",
+  "specs": "",
+  "image": "/images/S-S-CVT-Vertical-Mould.jpg",
+  "gallery": "/images/gallery/ss-cvt-vertical-mould-1.jpg",
+  "sort": 1
+ },
+ {
+  "id": 3,
+  "title": "Article Moulds",
+  "icon": "🧩",
+  "short": "We are leading manufacturer & exporter of Article Moulds.",
+  "features": "",
+  "application": "",
+  "specs": "",
+  "image": "/images/article-moulds.jpg",
+  "gallery": "/images/gallery/article-moulds-1.jpg",
+  "sort": 2
+ },
+ {
+  "id": 4,
+  "title": "VR-Capsule Type Box Rotomoulding Machine",
+  "icon": "🔥",
+  "short": "Machine capacity: up to 5000 litre.",
+  "features": "Low gas consumption, 3 to 3.5 kg per round\nOven inside S.S. sheet and outside M.S. sheet with rib; two hydraulic cylinders for see-saw movement\nIn-house designed and manufactured hydraulic power pack\n75 mm wall thickness; insulation of 25 mm seal wool and 50 mm rock wool\nHeavy duty hinge and drive shaft pedestal; high temperature bearings for mould rotation\nHydraulic door opening\n5° inclination on both sides with degree adjustment; user-friendly electrical control panel",
+  "application": "",
+  "specs": "Machine capacity | Up to 5000 litre (300x4, 500x4, 750x2, 1000x2, 1500x1, 1200x1, 1500x1)\nProduction per 12 hour | 40 minutes required for 3-layer tank production. 500 L 4 tanks or 1000 L 2 tanks; 1500 L 1 tank or 2000 L 1 tank; 3000 L 1 tank or 5000 L 1 tank\nTotal cycle time | 30 min for double layer tank\nProduction per day | 36000 L of 3-layer tanks, 54 tanks (500 L 36 tanks & 1000 L 18 tanks)\nElectrical load | 3 HP\nFuel consumption | LPG gas fired (3.5 kg per cycle)\nProcessing temperature | 210 °C – 250 °C\nManpower required | 2 semi-skilled + 1 operator\nPit size | Length 14 ft, width 11 ft, depth 7 ft",
+  "image": "/images/vr-capsule-type-box-rotomoulding-machine.jpg",
+  "gallery": "",
+  "sort": 3
+ },
+ {
+  "id": 5,
+  "title": "RNR Open Flame Rock N Roll Machine",
+  "icon": "🔄",
+  "short": "LPLC controlled operation (optional).",
+  "features": "LPLC controlled operation (optional). Rocking with hydraulic system for low power and smooth operation\nOld, proven, simple concept of operation\nTotal process visual, easy operation, higher production, most economical concept\nMost recommended, suitable machine for low cost production especially big, hollow and cylindrical products\nMost economical machine to produce 3000 to 40,000 Ltrs tanks\nFaster payback period especially in bigger size tanks / products\nElectrical panel with all digital meters / displays, all features and interlocking\nSpecial roto articles like septic tanks, boats or any long and cylindrical shaped can be produced in RNR\nMost preferred machine as START UP project due to low cost and low investment",
+  "application": "For large size tanks like 3000 to 40,000 Ltrs / 10,000 USG and large size simple and cylindrical roto articles\nSTART UP project due to low cost",
+  "specs": "",
+  "image": "/images/rnr-open-flame-rock-n-roll-machin.jpg",
+  "gallery": "",
+  "sort": 4
+ },
+ {
+  "id": 6,
+  "title": "Roto 1 Single Arm Biaxial Machine",
+  "icon": "🏭",
+  "short": "Low capital investment; best for startup project.",
+  "features": "Low capital investment; best for startup projects\nMinimum overheads due to less space & automatic operation\nLow cost machine to produce best quality 2/3/4 layer tanks with minimum weights\nExcellent quality multilayer tanks possible\nAny type of rotomoulded product at low investment, faster ROI\nUnskilled operator can run the machine\nLess rejection rate; low power and fuel consumption\nMost suitable machine to produce even bigger size tanks",
+  "application": "Large tanks of 3000 to 40,000 L / 10,000 USG and large simple, cylindrical roto articles\nStartup projects",
+  "specs": "",
+  "image": "/images/roto-1-single-arm-bi-axial-machine.jpg",
+  "gallery": "/images/gallery/roto-1-1.jpg\n/images/gallery/roto-1-2.jpg",
+  "sort": 5
+ },
+ {
+  "id": 7,
+  "title": "Roto 4 Four Arm Biaxial Machine",
+  "icon": "🚀",
+  "short": "Faster production with 3/4 arm design.",
+  "features": "Faster production due to 3/4 arms design\nProduce all tank sizes/mix simultaneously\nMicroprocessor based PLC controlled operation (optional)\nUniquely designed oven chamber for efficient transfer into moulds and reduced cycle time\nSpecial seal between doors and oven body to prevent heat loss\nFacility to produce 3/4 layer and foam tanks, with controls for mould positioning\nSmooth, silent operation with reduced wastage\nInterchangeable arms; lowest operating cost and faster payback\nAll types of rotomoulding items on the same machine\nSafety features, interlocking, audio and visual alarm systems",
+  "application": "",
+  "specs": "Machine Model | ROTO4-1000X2 | ROTO4-2000 | ROTO4-5000 | ROTO4-10000\nNo. of Arms (Nos) | 4 straight | 3 str. + 1 L | 3 str. + 1 L | 3 str. + 1 L\nMax. Tank size (Ltr) | 1000x2 / 500x4 | 1000x2 / 2000x1 | 1500x2 / 5000x1 | 10,000x1\nFuel | Diesel / LPG | Diesel / LPG | Diesel / LPG | Diesel / LPG\nTotal load (hp) | 31 | 33 | 48 | 72\nDimensions l x b x h (Mtr) | 13 x 11 x 6 | 13.50 x 11 x 6 | 17 x 13 x 6 | 18 x 15 x 8",
+  "image": "/images/roto-4-four-arm-bi-axial-machine.jpg",
+  "gallery": "/images/gallery/roto-4-1.jpg\n/images/gallery/roto-4-2.jpg\n/images/gallery/roto-4-3.jpg\n/images/gallery/schematic-diagram.jpg",
+  "sort": 6
+ },
+ {
+  "id": 12,
+  "title": "Schematic Diagram",
+  "icon": "📐",
+  "short": "Schematic diagram and technical specification of ROTO 4 biaxial machines.",
+  "features": "",
+  "application": "",
+  "specs": "",
+  "image": "/images/gallery/schematic-diagram.jpg",
+  "gallery": "",
+  "sort": 7
+ },
+ {
+  "id": 8,
+  "title": "VRD Plastics Scrap Grinder",
+  "icon": "♻️",
+  "short": "Plastics scrap grinding machine.",
+  "features": "Robust & heavy steel construction body\nOperation at less vibration\nLong lasting & maintenance free operation\nHigher output at low power consumption\nEasy removal of screen for cleaning\nWide range of models for better selection\nRotary knives designed with scissors cut action and effective cutting angle to ensure effective grinding\nGrinding knives are made from special alloy steel and hardened for longer life with easy adjustment facility\nSide feeding attachment for pipes and material loading can be offered as optional\nGrinding screen, top opening, feeding attachment are designed for easy opening, maintenance and change\nSpecial designed rotor type grinder suitable for grinding of variety of materials including injection molded, blow molded, rotational molded articles, pipes, etc.",
+  "application": "Specially designed for grinding clean waste of the following products\nBlow molded articles like bottles, jerry cans, drums, jars, etc.\nInjection molded hollow articles like buckets, baskets, cabinets, etc.\nRotational molded articles, scrap of plastic tanks\nPipes from pipe dia 20 mm to 200 mm OD",
+  "specs": "",
+  "image": "/images/vrd-plastics-scrap-grinder.jpg",
+  "gallery": "",
+  "sort": 8
+ },
+ {
+  "id": 9,
+  "title": "VMX High Speed Compounding Mixer",
+  "icon": "🌀",
+  "short": "High speed compounding mixer.",
+  "features": "High speed compounding mixer is suitable for homogenized and uniform mixing of polymers with other ingredients to prepare a good quality ready formulation which is used for further process\nRobust construction, compact & convenient design\nMixing vessel outer jacket is made from 5 mm thick mild steel plate & inner from 2 mm thick S.S. plate\nTemperature sensor & indicator for precise measuring of material temperature\nFaster mixing with excellent homogenization\nPowder coated electrical panel with dust proof construction equipped with ammeter, voltmeter, and temperature indicator with thermocouple, starter & other necessary electrical equipments\nAll switch gears & inputs of reputed & reliable make",
+  "application": "",
+  "specs": "",
+  "image": "/images/vmx-high-speed-compounding-mixer.jpg",
+  "gallery": "/images/gallery/vmx-mixer-1.jpg\n/images/gallery/vmx-mixer-2.jpg\n/images/gallery/vmx-mixer-3.jpg",
+  "sort": 9
+ },
+ {
+  "id": 10,
+  "title": "VREX Extruder Machine for Colouring & Compounding",
+  "icon": "🎨",
+  "short": "Extruder for colouring & compounding.",
+  "features": "Screw and barrel made from special alloy steel and duly nitride hardened\nPelletiser blades made from special material\nHelical main gear box with inbuilt thrust bearing housing provided\nPLC controlled panel & touch screen (optional)\nHeating zones are fully protected and enclosed with covers to prevent heat losses\nCold start protection system for the safety of screw, gear box and bearing housing\nSpecial design screw and barrel to get best quality and homogeneous melt quality\nAuto hopper loader for auto granules feeding in hopper (optional on request)",
+  "application": "Optional features: water chiller / cooling tower, auto hopper loader, PLC controls and air knife can be supplied upon customer request",
+  "specs": "",
+  "image": "/images/vrex-extruder-machine-for-colouring-and-compounding.jpg",
+  "gallery": "/images/gallery/vrex-extruder-1.jpg\n/images/gallery/vrex-extruder-2.jpg",
+  "sort": 10
+ },
+ {
+  "id": 11,
+  "title": "VEPV Advance Pulverizer Machine",
+  "icon": "💨",
+  "short": "Advanced pulverizer machine.",
+  "features": "Fine pulverizing system suitable for pulverizing scrap of PVC pipes into fine powder\nComplete robust & very sturdy structure for sound & vibration free operation\nElectromagnetic vibrating feeder for uniform & controlled feeding of material\nMain grinding disc of special hardened material & gas nitrided for longer life\nEffective water cooling system for main mill body, grinding disc & bearing housing\nTemperature monitoring of disc mill & thereby ease of control on feed rate\nVibratory screen for effective separation of coarse & fine particles of pulverized materials\nAir lock valve assembly with cyclone hopper for effective separation of air & pulverized material\nHigh speed blower with motor for efficient suction of ground material & to convey up to the cyclone system\nElectrical panel with dust proof construction equipped with reputed make electrical switch gears & with all necessary controls\nAll components & bought out parts are of reputed & reliable make\nComplete machine with superior grade paint with five stage process",
+  "application": "",
+  "specs": "",
+  "image": "/images/vepv-advance-pulverizer-machine.jpg",
+  "gallery": "",
+  "sort": 11
+ }
+];
