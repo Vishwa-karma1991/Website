@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vishwakarma Roto Plast – Rotomoulding Machine Manufacturer &amp; Exporter | Ahmedabad, India</title>
-<meta name="description" content="Manufacturer and exporter of rotomoulding machines, S.S. CVT moulds, grinders, mixers, extruders and pulverizers from Ahmedabad, India. Worldwide supply.">
+<meta name="description" content="Manufacturer and exporter of roto moulding machines, S.S. CVT moulds, grinders, mixers, extruders and pulverizers from Ahmedabad, India. Worldwide supply.">
 <meta name="keywords" content="rotomoulding machine, rotational moulding machinery, roto moulding machine manufacturer India, biaxial machine, Ahmedabad, exporter">
 <meta name="robots" content="index, follow"><meta name="theme-color" content="#D92D27">
 <link rel="canonical" href="https://www.vishwakarmarotoplast.in/"><link rel="icon" href="logo.png">
@@ -51,7 +51,7 @@ ${S('extra_html')}
 <div class="contact rv"><div><p><b>Address</b>${esc(S('address'))}</p>
 <p><b>Phone</b><a href="tel:${esc(ph(S('phone1')))}">${esc(S('phone1'))}</a> | <a href="tel:${esc(ph(S('phone2')))}">${esc(S('phone2'))}</a></p>
 <p><b>Email</b><a href="mailto:${esc(S('email'))}">${esc(S('email'))}</a></p>${lines(S('contacts')).length ? '<p><b>Contact Persons</b>' + lines(S('contacts')).map(l => { const [n, ...r] = l.split(':'); return esc(n) + (r.length ? ' – <a href="tel:' + esc(ph(r.join(':').split(',')[0])) + '">' + esc(r.join(':').trim()) + '</a>' : ''); }).join('<br>') + '</p>' : ''}<p><b>Website</b>${esc(S('website'))}</p>
-${S('catalog') ? '<a class="btn o" href="' + esc(S('catalog')) + '" target="_blank" rel="noopener">⬇ Download Catalog</a>' : ''}
+${S('catalog') ? '<a class="btn o" href="' + esc(S('catalog')) + '" download target="_blank" rel="noopener">⬇ Download Catalog</a>' : ''}
 ${!S('map') && S('map_img') ? '<img src="' + esc(S('map_img')) + '" alt="Map" onerror="this.remove()" style="width:100%;border-radius:14px;margin-top:16px;border:1px solid var(--bd)">' : ''}
 ${S('map') ? '<iframe src="' + esc(S('map')) + '" style="border:0;width:100%;height:220px;border-radius:14px;margin-top:16px" loading="lazy"></iframe>' : ''}</div>
 <form id="ef"><h3 id="enquiry" style="margin-bottom:6px">Send Enquiry</h3><input class="hp" name="website" tabindex="-1" autocomplete="off"><input name="n" placeholder="Your name" required maxlength="200"><input name="c" placeholder="Company / Country" maxlength="200"><input name="p" placeholder="Phone / WhatsApp (with country code)" required maxlength="100"><input name="e" type="email" placeholder="Email" maxlength="200"><textarea name="m" rows="4" placeholder="Your requirement" maxlength="3000"></textarea><button class="btn" type="submit">Send Enquiry</button></form></div></div></section></main>` + footerHTML(S);
