@@ -23,7 +23,7 @@ const FIELDS = {
  spec_sub:['Machine details sub-text','text','Specifications and features of our flagship rotomoulding machines.']},
 'Contact': {
  address:['Address','area','Sahitya Industrial Hub, 257, Bakrol-Gatrad Rd, Bakrol Bujrang, Ahmedabad, Gujarat 382430, India'],
- contacts:['Contact persons (Name: phone, one per line)','area','Arjun Katariya: +91 96014 90898 \nSuresh Panchal: +91 83470 54832'],
+ contacts:['Contact persons (Name: phone, one per line)','area','Arjun Katariya: +91 96014 90898, 83470 54832\nSuresh Panchal: +91 83470 54832'],
  enquiry_wa:['Popup enquiry → WhatsApp number (digits only, with country code)','text','918347054832'],
  popup_delay:['Auto-open enquiry popup after N seconds (0 = off)','text','20'],
  phone1:['Phone 1 (with +country code)','text','+91 96014 90898'],
@@ -31,7 +31,7 @@ const FIELDS = {
  email:['Email (enquiries and contact)','text','vishwakarmafabandsolutions@gmail.com'],
  website:['Website','text','www.vishwakarmarotoplast.in'],
  whatsapp:['WhatsApp number (digits only, with country code)','text','918347054832'],
- catalog:['Catalog PDF link (URL)','text','https://www.vishwakarmarotoplast.com/vishwakarma-catalog.pdf'],
+ catalog:['Catalog PDF link (URL)','text','/catalog.pdf'],
  map:['Google Map embed URL (optional)','text',''],
  map_img:['Map image (shown if no Google Map URL)','image',''],
  facebook:['Facebook URL','text',''],instagram:['Instagram URL','text',''],linkedin:['LinkedIn URL','text',''],youtube:['YouTube URL','text','']},
@@ -55,7 +55,7 @@ function headerHTML(S, prods) {
   '<ul id="mn"><li><a href="/#top">Home</a></li><li><a href="/#about">About Us</a></li><li class="dd"><a href="/#products">All Products ▾</a><ul>' +
   prods.map(p => '<li><a href="/product?id=' + p.id + '">' + esc(p.title) + '</a></li>').join('') + '</ul></li>' +
   '<li><a href="/#enquiry">Send Enquiry</a></li><li><a href="/#contact">Contact Us</a></li>' +
-  (cat ? '<li><a href="' + esc(cat) + '" target="_blank" rel="noopener">⬇ Download</a></li>' : '') + '</ul>' +
+  (cat ? '<li><a href="' + esc(cat) + '" download target="_blank" rel="noopener">⬇ Download</a></li>' : '') + '</ul>' +
   '<div style="display:flex;gap:8px;align-items:center"><button id="tg" aria-label="Theme">◐</button><button id="mb" aria-label="Menu">☰</button></div></nav></div></header>';
 }
 function footerHTML(S) {
