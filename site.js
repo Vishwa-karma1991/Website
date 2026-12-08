@@ -1,4 +1,5 @@
-const sb = supabase.createClient(CFG.url, CFG.key);
+// Website no database vagar chale chhe: products = products.js, settings = niche FIELDS ma default values.
+const sb = (window.supabase && window.CFG) ? supabase.createClient(CFG.url, CFG.key) : null;
 // key: [label, type, default]  types: text, area, color, image, code
 const FIELDS = {
 'Brand & Colours': {
@@ -7,7 +8,7 @@ const FIELDS = {
  color_ac:['Main colour (red)','color','#D92D27'],
  color_ch:['Second colour (charcoal)','color','#4f5253']},
 'Hero Slider & Highlights': {
- slides:['Hero slides – one per line: background image URL | small text | big text | paragraph | button text | button link | front image URL (optional)','area','/images/sliders/slide_1.jpg|Welcome To Our Company|Vishwakarma Roto Plast|Rotational moulding machinery manufacturer & exporter from Ahmedabad, India.|Explore Products|#products|\n/images/sliders/slide_2.jpg|S.S. CVT|Vertical Mould|We are leading manufacturer & exporter of all types of S.S. CVT Mould.|Read more|#products|/images/sliders/product_1.png'],
+ slides:['Hero slides – one per line: background image URL | small text | big text | paragraph | button text | button link | front image URL (optional)','area','/images/sliders/slide_1.jpg|Welcome To Our Company|Vishwakarma Roto Plast|Rotomoulding machinery manufacturer & exporter from Ahmedabad, India.|Explore Products|#products|\n/images/sliders/slide_2.jpg|S.S. CVT|Vertical Mould|We are leading manufacturer & exporter of all types of S.S. CVT Mould.|Read more|#products|/images/sliders/product_1.png'],
  marquee:['Scrolling strip (one item per line)','area','ROTOMOULDING MACHINES\nS.S. CVT MOULDS\nBIAXIAL MACHINES\nGRINDERS & MIXERS\nEXTRUDERS\nEXPORTED WORLDWIDE'],
  stats:['Counters (value|label per line)','area','10+|Years of expertise\n5000 L|Max capsule capacity\n11|Product lines\nGlobal|Reach & export']},
 'About': {
@@ -29,54 +30,42 @@ const FIELDS = {
  phone2:['Phone 2','text','+91 83470 54832'],
  email:['Email (enquiries and contact)','text','vishwakarmafabandsolutions@gmail.com'],
  website:['Website','text','www.vishwakarmarotoplast.in'],
- whatsapp:['WhatsApp number (digits only, with country code)','text','919601490898'],
- catalog:['Catalog PDF link (URL)','text','https://www.vishwakarmarotoplast.com/vishwakarma-catalog.pdf'],
+ whatsapp:['WhatsApp number (digits only, with country code)','text','918347054832'],
+ catalog:['Catalog PDF link (URL)','text','/catalog.pdf'],
  map:['Google Map embed URL (optional)','text',''],
  map_img:['Map image (shown if no Google Map URL)','image',''],
- facebook:['Facebook URL','text',''],twitter:['X / Twitter URL','text',''],instagram:['Instagram URL','text',''],linkedin:['LinkedIn URL','text',''],youtube:['YouTube URL','text','']},
+ facebook:['Facebook URL','text',''],instagram:['Instagram URL','text',''],linkedin:['LinkedIn URL','text',''],youtube:['YouTube URL','text','']},
 'SEO & Advanced': {
  seo_title:['SEO title','text','Vishwakarma Roto Plast – Rotomoulding Machine Manufacturer & Exporter | Ahmedabad, India'],
  seo_desc:['SEO description','area','Manufacturer and exporter of rotational moulding machines, S.S. CVT moulds, grinders, mixers, extruders and pulverizers from Ahmedabad, India. Worldwide supply.'],
- footer:['Footer copyright text (leave empty for default)','text',''],
+ footer:['Footer text','text','© Vishwakarma Roto Plast · Ahmedabad, India'],
  head_code:['Code in <head> (Google Analytics, etc.)','code',''],
  extra_html:['Extra HTML block (shown above Contact)','code',''],
  custom_css:['Custom CSS','code','']}};
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const lines = s => String(s || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
 async function loadSettings() {
-  const { data } = await sb.from('settings').select('*');
-  const m = {}; (data || []).forEach(r => m[r.key] = r.value);
+  const m = {};
   return k => { if (k in m) return m[k]; for (const g in FIELDS) if (FIELDS[g][k]) return FIELDS[g][k][2]; return ''; };
 }
 
 function headerHTML(S, prods) {
-  window.__prods = prods || [];
   const cat = S('catalog');
   return '<header><div class="wrap"><nav><a href="/#top"><img class="lg" src="' + esc(S('logo')) + '" alt="' + esc(S('company')) + '"></a>' +
   '<ul id="mn"><li><a href="/#top">Home</a></li><li><a href="/#about">About Us</a></li><li class="dd"><a href="/#products">All Products ▾</a><ul>' +
   prods.map(p => '<li><a href="/product?id=' + p.id + '">' + esc(p.title) + '</a></li>').join('') + '</ul></li>' +
   '<li><a href="/#enquiry">Send Enquiry</a></li><li><a href="/#contact">Contact Us</a></li>' +
-  (cat ? '<li><a href="' + esc(cat) + '" target="_blank" rel="noopener">⬇ Download</a></li>' : '') + '</ul>' +
+  (cat ? '<li><a href="' + esc(cat) + '" download target="_blank" rel="noopener">⬇ Download</a></li>' : '') + '</ul>' +
   '<div style="display:flex;gap:8px;align-items:center"><button id="tg" aria-label="Theme">◐</button><button id="mb" aria-label="Menu">☰</button></div></nav></div></header>';
 }
 function footerHTML(S) {
-  const P = window.__prods || [], cat = S('catalog'), ph = String(S('whatsapp')).replace(/\D/g, ''), yr = new Date().getFullYear();
-  const tel = x => esc(String(x).replace(/[^\d+]/g, ''));
-  const soc = [['facebook', 'f'], ['twitter', '𝕏'], ['linkedin', 'in'], ['instagram', 'ig'], ['youtube', '▶']].filter(a => S(a[0])).map(a => '<a href="' + esc(S(a[0])) + '" target="_blank" rel="noopener" aria-label="' + a[0] + '">' + a[1] + '</a>').join('');
+  const soc = ['facebook', 'instagram', 'linkedin', 'youtube'].filter(k => S(k)).map(k => '<a href="' + esc(S(k)) + '" target="_blank" rel="noopener">' + k[0].toUpperCase() + k.slice(1) + '</a>').join('');
+  const ph = String(S('whatsapp')).replace(/\D/g, '');
   return (ph ? '<a class="wa" href="https://wa.me/' + ph + '" target="_blank" rel="noopener" aria-label="WhatsApp">✆</a>' : '') +
-  '<button id="bt" type="button" aria-label="Back to top">↑</button>' +
-  '<footer class="ft"><div class="fmain"><div class="wrap fg">' +
-  '<div><h4>All <b>Products</b></h4><ul>' + P.map(p => '<li><a href="/product?id=' + p.id + '">› ' + esc(p.title) + '</a></li>').join('') + '</ul></div>' +
-  '<div><h4>Reach <b>Us</b></h4><p>📍 ' + esc(S('address')) + '</p><p>📞 <a href="tel:' + tel(S('phone1')) + '">' + esc(S('phone1')) + '</a> | <a href="tel:' + tel(S('phone2')) + '">' + esc(S('phone2')) + '</a></p>' +
-  '<p>🌐 ' + esc(S('website')) + '</p><p>✉ <a href="mailto:' + esc(S('email')) + '">' + esc(S('email')) + '</a></p>' +
-  '<img class="fmap" src="' + esc(S('map_img') || '/images/map.png') + '" alt="Map" onerror="this.remove()"></div>' +
-  '<div><h4>Quick <b>Links</b></h4><ul><li><a href="/#top">› Home</a></li><li><a href="/#about">› About Us</a></li><li><a href="/#contact">› Contact Us</a></li><li><a href="/#enquiry">› Send Enquiry</a></li>' +
-  (cat ? '<li><a href="' + esc(cat) + '" target="_blank" rel="noopener">⬇ Download</a></li>' : '') + '</ul></div>' +
-  '</div></div><div class="fbar"><div class="wrap"><span>' + esc(S('footer') || ('Copyright ' + yr + ' ' + S('company') + ' | All rights reserved.')) + '</span><span class="fs">' + soc + '</span></div></div></footer>';
+  '<footer><div class="wrap">' + esc(S('footer')) + '<div class="soc">' + soc + '</div></div></footer>';
 }
 function wireChrome() {
   document.getElementById('tg').onclick = () => { const r = document.documentElement, d = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches; r.dataset.theme = d ? 'light' : 'dark'; };
-  const bt = document.getElementById('bt'); if (bt) { bt.onclick = () => scrollTo({ top: 0, behavior: 'smooth' }); addEventListener('scroll', () => bt.classList.toggle('on', scrollY > 300)); }
   const mn = document.getElementById('mn'); document.getElementById('mb').onclick = () => mn.classList.toggle('open');
   mn.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mn.classList.remove('open')));
   addEventListener('scroll', () => { const h = document.documentElement; document.getElementById('pg').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%'; });
@@ -104,7 +93,7 @@ function enquiryPopup(S) {
   f.onsubmit = e => { e.preventDefault(); const d = Object.fromEntries(new FormData(f));
     const msg = ['*New Enquiry – ' + S('company') + '*', 'Name: ' + d.n, 'Company/Country: ' + (d.c || '-'), 'Phone: ' + d.p, 'Email: ' + (d.e || '-'), 'Product: ' + (d.pr || '-'), 'Requirement: ' + (d.m || '-'), 'Page: ' + location.href].join('\n');
     const url = 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg);
-    const save = Promise.resolve(sb.from('enquiries').insert({ name: d.n, company: d.c, phone: d.p, email: d.e, msg: (d.pr ? '[' + d.pr + '] ' : '') + d.m })).catch(() => {});
+    const save = Promise.resolve(sb && sb.from('enquiries').insert({ name: d.n, company: d.c, phone: d.p, email: d.e, msg: (d.pr ? '[' + d.pr + '] ' : '') + d.m })).catch(() => {});
     const w = window.open(url, '_blank'); if (!w) save.then(() => { location.href = url; });
     f.reset(); close(); };
   const delay = +S('popup_delay') || 0; let seen = false; try { seen = !!sessionStorage.getItem('eqs'); } catch (e) {}
