@@ -8,7 +8,7 @@ const FIELDS = {
  color_ac:['Main colour (red)','color','#D92D27'],
  color_ch:['Second colour (charcoal)','color','#4f5253']},
 'Hero Slider & Highlights': {
- slides:['Hero slides – one per line: background image URL | small text | big text | paragraph | button text | button link | front image URL (optional)','area','/images/sliders/slide_1.jpg|Welcome To Our Company|Vishwakarma Roto Plast|Rotational moulding machinery manufacturer & exporter from Ahmedabad, India.|Explore Products|#products|\n/images/sliders/slide_2.jpg|S.S. CVT|Vertical Mould|We are leading manufacturer & exporter of all types of S.S. CVT Mould.|Read more|#products|/images/sliders/product_1.png'],
+ slides:['Hero slides – one per line: background image URL | small text | big text | paragraph | button text | button link | front image URL (optional)','area','/images/sliders/slide_1.jpg|Welcome To Our Company|Vishwakarma Roto Plast|Rotomoulding machinery manufacturer & exporter from Ahmedabad, India.|Explore Products|#products|\n/images/sliders/slide_2.jpg|S.S. CVT|Vertical Mould|We are leading manufacturer & exporter of all types of S.S. CVT Mould.|Read more|#products|/images/sliders/product_1.png'],
  marquee:['Scrolling strip (one item per line)','area','ROTOMOULDING MACHINES\nS.S. CVT MOULDS\nBIAXIAL MACHINES\nGRINDERS & MIXERS\nEXTRUDERS\nEXPORTED WORLDWIDE'],
  stats:['Counters (value|label per line)','area','10+|Years of expertise\n5000 L|Max capsule capacity\n11|Product lines\nGlobal|Reach & export']},
 'About': {
