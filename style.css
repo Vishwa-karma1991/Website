@@ -116,3 +116,9 @@ animation:lg-shine 4s ease-in-out 1s infinite}
 #splash .lgw::after{animation:lg-shine 3s ease-in-out 1s 1 both}
 @keyframes sp-out{to{opacity:0;visibility:hidden}}
 @media (prefers-reduced-motion:reduce){#splash{display:none}}
+
+/* Social buttons */
+.soc{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.soc a{display:inline-block;padding:9px 20px;margin:0;border-radius:999px;color:#fff;font-weight:600;text-decoration:none}
+.soc a.s-youtube{background:#c4001a}
+.soc a.s-instagram{background:linear-gradient(45deg,#c13584,#e1306c,#d35400)}
