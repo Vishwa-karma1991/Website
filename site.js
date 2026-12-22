@@ -36,8 +36,8 @@ const FIELDS = {
  map_img:['Map image (shown if no Google Map URL)','image',''],
  facebook:['Facebook URL','text',''],instagram:['Instagram URL','text',''],linkedin:['LinkedIn URL','text',''],youtube:['YouTube URL','text','']},
 'SEO & Advanced': {
- seo_title:['SEO title','text','Vishwakarma Roto Plast – Rotomoulding Machine Manufacturer & Exporter | Ahmedabad, India'],
- seo_desc:['SEO description','area','Manufacturer and exporter of rotational moulding machines, S.S. CVT moulds, grinders, mixers, extruders and pulverizers from Ahmedabad, India. Worldwide supply.'],
+ seo_title:['SEO title','text','Vishwakarma Roto Plast – Roto Plast Machine Manufacturer in Ahmedabad'],
+ seo_desc:['SEO description','area','Vishwakarma Roto Plast, Ahmedabad: manufacturer and exporter of roto plast (rotomoulding) machines, S.S. CVT moulds, grinders, mixers, extruders and pulverizers.'],
  footer:['Footer text','text','© Vishwakarma Roto Plast · Ahmedabad, India'],
  head_code:['Code in <head> (Google Analytics, etc.)','code',''],
  extra_html:['Extra HTML block (shown above Contact)','code',''],
