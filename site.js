@@ -34,10 +34,10 @@ const FIELDS = {
  catalog:['Catalog PDF link (URL)','text','/catalog.pdf'],
  map:['Google Map embed URL (optional)','text',''],
  map_img:['Map image (shown if no Google Map URL)','image',''],
- facebook:['Facebook URL','text',''],instagram:['Instagram URL','text',''],linkedin:['LinkedIn URL','text',''],youtube:['YouTube URL','text','']},
+ facebook:['Facebook URL','text',''],instagram:['Instagram URL','text','https://www.instagram.com/vishwakarmarotopalast'],linkedin:['LinkedIn URL','text',''],youtube:['YouTube URL','text','https://www.youtube.com/@vishwakarmarotoplast']},
 'SEO & Advanced': {
- seo_title:['SEO title','text','Roto Moulding Machine Manufacturer | Vishwakarma Roto Plast, Ahmedabad'],
- seo_desc:['SEO description','area','Vishwakarma Roto Plast, Ahmedabad: roto moulding (rotomoulding) machine manufacturer and exporter. Roto plast machines, S.S. CVT moulds, grinders, mixers and pulverizers.'],
+ seo_title:['SEO title','text','Vishwakarma Roto Plast – Roto Plast Machine Manufacturer in Ahmedabad'],
+ seo_desc:['SEO description','area','Vishwakarma Roto Plast, Ahmedabad: manufacturer and exporter of roto plast (rotomoulding) machines, S.S. CVT moulds, grinders, mixers, extruders and pulverizers.'],
  footer:['Footer text','text','© Vishwakarma Roto Plast · Ahmedabad, India'],
  head_code:['Code in <head> (Google Analytics, etc.)','code',''],
  extra_html:['Extra HTML block (shown above Contact)','code',''],
@@ -59,7 +59,7 @@ function headerHTML(S, prods) {
   '<div style="display:flex;gap:8px;align-items:center"><button id="tg" aria-label="Theme">◐</button><button id="mb" aria-label="Menu">☰</button></div></nav></div></header>';
 }
 function footerHTML(S) {
-  const soc = ['facebook', 'instagram', 'linkedin', 'youtube'].filter(k => S(k)).map(k => '<a href="' + esc(S(k)) + '" target="_blank" rel="noopener">' + k[0].toUpperCase() + k.slice(1) + '</a>').join('');
+  const soc = ['facebook', 'instagram', 'linkedin', 'youtube'].filter(k => S(k)).map(k => '<a href="' + esc(S(k)) + '" class="s-' + k + '" target="_blank" rel="noopener">' + k[0].toUpperCase() + k.slice(1) + '</a>').join('');
   const ph = String(S('whatsapp')).replace(/\D/g, '');
   return (ph ? '<a class="wa" href="https://wa.me/' + ph + '" target="_blank" rel="noopener" aria-label="WhatsApp">✆</a>' : '') +
   '<footer><div class="wrap">' + esc(S('footer')) + '<div class="soc">' + soc + '</div></div></footer>';
