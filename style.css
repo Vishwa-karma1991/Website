@@ -109,3 +109,10 @@ animation:lg-shine 4s ease-in-out 1s infinite}
 @keyframes lg-in{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
 @keyframes lg-shine{0%{background-position:150% 0}35%,100%{background-position:-50% 0}}
 @media (prefers-reduced-motion:reduce){.lgw,.lgw::after{animation:none}.lgw::after{display:none}}
+
+/* Website khulta pehla logo screen */
+#splash{position:fixed;inset:0;z-index:99999;background:#fff;display:flex;align-items:center;justify-content:center;animation:sp-out .6s ease 2.6s forwards}
+#splash img{display:block;width:min(70vw,420px);height:auto}
+#splash .lgw::after{animation:lg-shine 3s ease-in-out 1s 1 both}
+@keyframes sp-out{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#splash{display:none}}
