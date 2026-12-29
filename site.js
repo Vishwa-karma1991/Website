@@ -54,7 +54,7 @@ function headerHTML(S, prods) {
   return '<header><div class="wrap"><nav><a class="lgw" href="/#top" style="--lg:url(\'' + esc(S('logo')) + '\')"><img class="lg" src="' + esc(S('logo')) + '" alt="' + esc(S('company')) + '"></a>' +
   '<ul id="mn"><li><a href="/#top">Home</a></li><li><a href="/#about">About Us</a></li><li class="dd"><a href="/#products">All Products ▾</a><ul>' +
   prods.map(p => '<li><a href="/product?id=' + p.id + '">' + esc(p.title) + '</a></li>').join('') + '</ul></li>' +
-  '<li><a href="/#enquiry">Send Enquiry</a></li><li><a href="/#contact">Contact Us</a></li>' +
+  '<li><a href="/videos">Product Videos</a></li><li><a href="/#enquiry">Send Enquiry</a></li><li><a href="/#contact">Contact Us</a></li>' +
   (cat ? '<li><a href="' + esc(cat) + '" download target="_blank" rel="noopener">⬇ Download</a></li>' : '') + '</ul>' +
   '<div style="display:flex;gap:8px;align-items:center"><button id="tg" aria-label="Theme">◐</button><button id="mb" aria-label="Menu">☰</button></div></nav></div></header>';
 }

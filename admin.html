@@ -25,7 +25,7 @@ function login(err) {
   '<form id="lf"><label>Email</label><input type="email" name="e" required><label>Password</label><input type="password" name="p" required><br><br><button>Login</button></form></div>';
   document.getElementById('lf').onsubmit = async e => { e.preventDefault(); const f = e.target;
     const { error } = await sb.auth.signInWithPassword({ email: f.e.value, password: f.p.value }); error ? login(error.message) : go('enq'); }; }
-async function go(v, id) { view = v; const nav = [['enq', 'Enquiries'], ['set', 'Site Settings'], ['prod', 'Products'], ['pw', 'Password']];
+async function go(v, id) { view = v; const nav = [['enq', 'Enquiries'], ['set', 'Site Settings'], ['prod', 'Products'], ['vid', 'Videos'], ['rev', 'Reviews'], ['pw', 'Password']];
   let body = ''; try { body = await pages[v](id); } catch (e) { body = '<div class="er">' + esc(e.message || e) + '</div>'; }
   R.innerHTML = '<div class="bar"><b>⚙ Admin</b>' + nav.map(n => '<a class="' + (view === n[0] || (view === 'edit' && n[0] === 'prod') ? 'on' : '') + '" data-v="' + n[0] + '">' + n[1] + '</a>').join('') + '<a href="/" target="_blank">View site ↗</a><a id="lo">Logout</a></div><div class="w">' + note + body + '</div>';
   note = ''; R.querySelectorAll('[data-v]').forEach(a => a.onclick = () => go(a.dataset.v));
@@ -52,7 +52,17 @@ const pages = {
    '<label>Features (one per line)</label><textarea name="features" style="min-height:140px">' + esc(r.features) + '</textarea><label>Photo gallery (one image link per line)</label><textarea name="gallery" id="gt" style="min-height:90px">' + esc(r.gallery || '') + '</textarea><label>Upload gallery photos (multiple allowed)</label><input type="file" id="gu" accept="image/*" multiple><label>Application (one per line)</label><textarea name="application" style="min-height:90px">' + esc(r.application || '') + '</textarea><label>Specifications (one per line: Name | Value)</label><textarea name="specs" style="min-height:140px">' + esc(r.specs) + '</textarea>' +
    '<label>Order (small number first)</label><input type="number" name="sort" value="' + r.sort + '"><label><input type="checkbox" name="active" ' + (r.active ? 'checked' : '') + '> Visible on website</label><br><button>Save product</button> <a class="b r" data-v="prod">Cancel</a></form>' +
    (id ? '<p><button class="r" id="pd">Delete product</button></p>' : '') + '</div>'; },
+ async vid() { const { data, error } = await sb.from('videos').select('*').order('id', { ascending: false }); if (error) throw error;
+  return '<h1>Product Videos</h1><div class="c"><form id="vf"><label>Title</label><input name="title" required><label>YouTube link</label><input name="url" type="url"><label>OR upload a video file (MP4 / WebM, max 50 MB)</label><input type="file" name="file" accept="video/mp4,video/webm"><br><br><button>Add video</button></form></div><div class="c"><table>' +
+   data.map(r => '<tr><td><b>' + esc(r.title) + '</b><br>' + esc(r.url) + '</td><td><button class="r" data-rm="' + r.id + '">Delete</button></td></tr>').join('') + '</table></div>'; },
+ async rev() { const { data, error } = await sb.from('reviews').select('*').order('id', { ascending: false }); if (error) throw error;
+  return '<h1>Client Reviews</h1><div class="c"><form id="rf"><label>Client name</label><input name="name" required><label>Company / City</label><input name="company"><label>Stars (1 to 5)</label><input type="number" name="rating" min="1" max="5" value="5" required><label>Review</label><textarea name="message" required></textarea><br><button>Add review</button></form></div><div class="c"><table>' +
+   data.map(r => '<tr><td><b>' + esc(r.name) + '</b> ' + esc(r.company) + ' (' + r.rating + '★)<br>' + esc(r.message) + '</td><td><button class="r" data-rm="' + r.id + '">Delete</button></td></tr>').join('') + '</table></div>'; },
  async pw() { return '<h1>Change password</h1><div class="c"><form id="wf"><label>New password (min 8)</label><input type="password" name="p" minlength="8" required><br><br><button>Change</button></form></div>'; }};
+function rm(table, page) { R.querySelectorAll('[data-rm]').forEach(b => b.onclick = async () => { if (!confirm('Delete?')) return;
+  const { data, error } = await sb.from(table).delete().eq('id', b.dataset.rm).select(); if (error) say(error.message, 1);
+  else if (table === 'videos' && data[0] && data[0].url.includes('/uploads/video-')) await sb.storage.from('uploads').remove([data[0].url.split('/uploads/').pop()]);
+  go(page); }); }
 const hooks = {
  enq() { R.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { if (!confirm('Delete?')) return; await sb.from('enquiries').delete().eq('id', b.dataset.del); go('enq'); }); sb.from('enquiries').update({ seen: true }).eq('seen', false).then(() => {}); },
  prod() { R.querySelectorAll('[data-edit]').forEach(a => a.onclick = () => go('edit', a.dataset.edit)); },
@@ -67,6 +77,15 @@ const hooks = {
     const row = { title: f.title.value.trim(), icon: f.icon.value, short: f.short.value, features: f.features.value, application: f.application.value, gallery: f.gallery.value, specs: f.specs.value, image: img, sort: +f.sort.value || 0, active: f.active.checked };
     const { error } = id ? await sb.from('products').update(row).eq('id', id) : await sb.from('products').insert(row); if (error) throw error; say('Product saved.'); go('prod'); } catch (x) { say(x.message, 1); go('edit', id); } };
    const d = document.getElementById('pd'); if (d) d.onclick = async () => { if (!confirm('Delete this product?')) return; await sb.from('products').delete().eq('id', id); go('prod'); }; },
+ vid() { rm('videos', 'vid'); document.getElementById('vf').onsubmit = async e => { e.preventDefault(); const f = e.target, btn = f.querySelector('button'), file = f.file.files[0]; btn.disabled = true; btn.textContent = 'Saving…';
+   try { let url = f.url.value.trim();
+    if (file) { if (!['video/mp4', 'video/webm'].includes(file.type) || file.size > 50e6) throw new Error('Video must be MP4 or WebM, max 50 MB');
+     const name = 'video-' + Date.now() + (file.type === 'video/webm' ? '.webm' : '.mp4'); const { error } = await sb.storage.from('uploads').upload(name, file, { contentType: file.type }); if (error) throw error;
+     url = sb.storage.from('uploads').getPublicUrl(name).data.publicUrl; }
+    else if (!/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(url)) throw new Error('Paste a YouTube link or choose a video file');
+    const { error } = await sb.from('videos').insert({ title: f.title.value.trim(), url }); if (error) throw error; say('Video added.'); } catch (x) { say(x.message, 1); } go('vid'); }; },
+ rev() { rm('reviews', 'rev'); document.getElementById('rf').onsubmit = async e => { e.preventDefault(); const f = e.target;
+   const { error } = await sb.from('reviews').insert({ name: f.elements.name.value.trim(), company: f.company.value.trim(), rating: +f.rating.value, message: f.message.value.trim() }); say(error ? error.message : 'Review added.', !!error); go('rev'); }; },
  pw() { document.getElementById('wf').onsubmit = async e => { e.preventDefault(); const { error } = await sb.auth.updateUser({ password: e.target.p.value }); say(error ? error.message : 'Password changed.', !!error); go('pw'); }; }};
 sb.auth.getSession().then(({ data }) => data.session ? go('enq') : login());
 </script></body></html>
