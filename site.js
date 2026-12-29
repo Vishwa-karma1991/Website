@@ -59,9 +59,10 @@ function headerHTML(S, prods) {
   '<div style="display:flex;gap:8px;align-items:center"><button id="tg" aria-label="Theme">◐</button><button id="mb" aria-label="Menu">☰</button></div></nav></div></header>';
 }
 function footerHTML(S) {
-  const soc = ['facebook', 'instagram', 'linkedin', 'youtube'].filter(k => S(k)).map(k => '<a href="' + esc(S(k)) + '" class="s-' + k + '" target="_blank" rel="noopener">' + k[0].toUpperCase() + k.slice(1) + '</a>').join('');
+  const soc = ['facebook', 'instagram', 'linkedin', 'youtube'].filter(k => S(k)).map(k => '<a href="' + esc(S(k)) + '" class="s-' + k + '" target="_blank" rel="noopener" aria-label="' + k + '" title="' + k + '"><i class="fa-brands fa-' + k + '" aria-hidden="true"></i></a>').join('');
   const ph = String(S('whatsapp')).replace(/\D/g, '');
   return (ph ? '<a class="wa" href="https://wa.me/' + ph + '" target="_blank" rel="noopener" aria-label="WhatsApp">✆</a>' : '') +
+  '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">' +
   '<footer><div class="wrap">' + esc(S('footer')) + '<div class="soc">' + soc + '</div></div></footer>';
 }
 function wireChrome() {
